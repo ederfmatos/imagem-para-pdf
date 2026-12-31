@@ -1,0 +1,77 @@
+:root {
+  --fundo: #eef1ee; --papel: #fff; --tinta: #18211d; --suave: #56625c;
+  --linha: #cbd3ce; --cor: #17694f; --sobre-cor: #fff; --erro: #a3301c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #141a17; --papel: #1f2723; --tinta: #e8eeea; --suave: #a0ada6;
+    --linha: #38433d; --cor: #6fd0ab; --sobre-cor: #0c1f17; --erro: #ff9d88;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--fundo); color: var(--tinta);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem 10rem; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.02em; }
+h2 { font-size: 1.1rem; margin: 0; }
+header p { margin: 0 0 1.5rem; color: var(--suave); max-width: 55ch; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
+
+.escolher {
+  display: block; width: 100%; padding: 2.75rem 1rem; text-align: center;
+  background: var(--papel); border: 2px dashed var(--linha); border-radius: 12px;
+}
+.escolher strong { display: block; font-size: 1.15rem; color: var(--cor); }
+.escolher span { color: var(--suave); font-size: .95rem; }
+.escolher:hover, .soltando .escolher { border-color: var(--cor); }
+.tem-paginas .escolher { padding: 1rem; }
+
+.aviso { margin: .75rem 0; color: var(--erro); white-space: pre-line; overflow-wrap: anywhere; }
+.aviso:empty { margin: 0; }
+.aviso.neutro { color: var(--suave); }
+
+.topo { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; }
+.texto { background: none; border: 0; min-height: 44px; padding: 0 .25rem; color: var(--suave); text-decoration: underline; }
+.dica { margin: 0 0 1rem; color: var(--suave); font-size: .9rem; }
+
+#lista {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+#lista li {
+  position: relative; background: var(--papel); border: 1px solid var(--linha);
+  border-radius: 10px; overflow: hidden; min-width: 0;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.quadro { aspect-ratio: 1; padding: .6rem; cursor: grab; }
+.quadro img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; transition: transform .18s; }
+.numero {
+  position: absolute; top: .4rem; left: .4rem; min-width: 1.7rem; padding: 0 .4rem;
+  text-align: center; font-size: .85rem; font-weight: 600; line-height: 1.7rem;
+  background: var(--tinta); color: var(--papel); border-radius: 6px; z-index: 1;
+}
+.arquivo { margin: 0; padding: 0 .6rem .3rem; font-size: .8rem; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acoes { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--linha); }
+.acoes button { background: none; border: 0; height: 44px; padding: 0; display: grid; place-items: center; }
+.acoes button:hover:not(:disabled) { color: var(--cor); }
+.acoes button:focus-visible { outline-offset: -3px; }
+.acoes svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+button:disabled { opacity: .35; cursor: default; }
+.fantasma { opacity: .35; }
+
+#barra {
+  position: fixed; inset: auto 0 0; background: var(--papel); border-top: 1px solid var(--linha);
+  padding: .6rem max(1rem, calc((100vw - 58rem) / 2)) calc(.75rem + env(safe-area-inset-bottom)); z-index: 5;
+}
+#barra label { font-size: .8rem; color: var(--suave); }
+.linha { display: flex; gap: .75rem; }
+.campo { flex: 1; min-width: 0; display: flex; align-items: center; border: 1px solid var(--linha); border-radius: 8px; padding: 0 .75rem; color: var(--suave); }
+.campo:focus-within { border-color: var(--cor); box-shadow: 0 0 0 1px var(--cor); }
+.campo input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; outline: 0; color: var(--tinta); }
+#gerar { flex: none; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: 8px; background: var(--cor); color: var(--sobre-cor); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

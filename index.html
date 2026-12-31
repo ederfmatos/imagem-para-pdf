@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagem para PDF</title>
+<meta name="description" content="Junte fotos JPG, PNG e WebP em um PDF, direto no navegador. Nenhum arquivo é enviado.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Imagem para PDF</h1>
+    <p>Cada imagem vira uma página. Tudo acontece neste aparelho: nenhum arquivo é enviado.</p>
+  </header>
+
+  <input type="file" id="arquivos" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <button type="button" id="escolher" class="escolher">
+    <strong>Escolher imagens</strong>
+    <span>JPG, PNG ou WebP. Também dá para arrastar ou colar aqui.</span>
+  </button>
+
+  <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+  <section id="painel" hidden aria-label="Páginas do PDF">
+    <div class="topo">
+      <h2 id="contagem"></h2>
+      <button type="button" id="limpar" class="texto">Remover todas</button>
+    </div>
+    <p class="dica">Arraste as páginas para mudar a ordem. No celular, segure antes de arrastar.</p>
+    <ol id="lista"></ol>
+  </section>
+</main>
+
+<form id="barra" hidden>
+  <label for="nome">Nome do arquivo</label>
+  <div class="linha">
+    <span class="campo"><input id="nome" value="imagens" autocomplete="off" spellcheck="false" enterkeyhint="done"><span>.pdf</span></span>
+    <button type="submit" id="gerar">Baixar PDF</button>
+  </div>
+</form>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/Sortable.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
